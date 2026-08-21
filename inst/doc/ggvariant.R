@@ -89,9 +89,6 @@ plot_variant_spectrum(variants, facet_by_sample = TRUE)
 # 
 # p <- plot_lollipop(variants, gene = "TP53", interactive = TRUE)
 # p  # opens in RStudio viewer or browser
-# 
-# # Save as a standalone HTML file
-# htmlwidgets::saveWidget(p, "TP53_lollipop.html")
 
 ## ----palette------------------------------------------------------------------
 # See the consequence colour palette

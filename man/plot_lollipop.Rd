@@ -34,7 +34,12 @@ Set to \code{"sample"} to colour by sample instead.}
 category. \code{NULL} uses the built-in \code{ggvariant} palette.}
 
 \item{protein_length}{Integer. Total length of the protein in amino acids,
-used to scale the x-axis. If \code{NULL}, inferred from \code{max(pos)}.}
+used to scale the x-axis. If \code{NULL} (default), inferred from \code{max(pos)}
+and the x-axis is labelled "Genomic position", since \code{pos} is assumed to
+be a raw genomic coordinate. Supplying \code{protein_length} is taken as a
+signal that \code{pos} has already been rescaled to protein coordinates (as
+in the \verb{@examples} below), and labels the x-axis "Amino acid position"
+instead.}
 
 \item{stack_dots}{Logical. If \code{TRUE} (default), dots at the same position
 are stacked vertically (beeswarm-style) rather than overlapping.}
@@ -51,6 +56,11 @@ A \code{ggplot} object (or a \code{plotly} object when \code{interactive = TRUE}
 Draws a lollipop (stem-and-dot) diagram showing variant positions along
 a gene, coloured by consequence. Optionally overlays protein domain
 annotations when domain boundaries are supplied.
+}
+\details{
+\code{domains} accepts any protein domain boundaries you supply. Pfam
+(Paysan-Lafosse et al. 2025) is one source for real domain coordinates,
+rather than typing them by hand as in the \verb{@examples} below.
 }
 \examples{
 vcf_file <- system.file("extdata", "example.vcf", package = "ggvariant")
@@ -71,3 +81,19 @@ tp53_domains <- data.frame(
 plot_lollipop(variants, gene = "TP53", domains = tp53_domains)
 
 }
+\references{
+Paysan-Lafosse T, Andreeva A, Blum M, et al. (2025). The Pfam protein
+families database: embracing AI/ML. \emph{Nucleic Acids Research}, 53(D1),
+D523-D534. \doi{10.1093/nar/gkae997}
+}
+\seealso{
+\code{\link[=plot_consequence_summary]{plot_consequence_summary()}}, \code{\link[=plot_variant_spectrum]{plot_variant_spectrum()}},
+\code{\link[=gv_palette]{gv_palette()}}
+
+Other ggvariant plots: 
+\code{\link{plot_consequence_summary}()},
+\code{\link{plot_oncoprint}()},
+\code{\link{plot_tmb}()},
+\code{\link{plot_variant_spectrum}()}
+}
+\concept{ggvariant plots}
